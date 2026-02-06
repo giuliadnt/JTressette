@@ -1,0 +1,11 @@
+# Ignore compiled bytes
+bin/
+*.class
+
+# Ignore Mac system files
+.DS_Store
+
+# Temporarily ignore other eclipse files
+.project
+.classpath
+.settings/

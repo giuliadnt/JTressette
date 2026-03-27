@@ -33,10 +33,6 @@ public enum Rank {
         this.points = points;
     }
     
-    @Override
-    public String toString() {
-        return symbol;
-    }
     
     // GETTERS
     public int getRankValue() {return rank;}

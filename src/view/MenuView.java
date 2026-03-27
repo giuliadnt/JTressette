@@ -113,13 +113,4 @@ public class MenuView extends JPanel {
         return "Semplice".equals(selected) ? Game.GameType.SIMPLE : Game.GameType.TEAMS;
     }
 
-    // TEST
-    public static void main(String[] args) {
-        JFrame frame = new JFrame("Menu JTressette");
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setSize(800, 600);
-        frame.add(new MenuView());
-        frame.setLocationRelativeTo(null);
-        frame.setVisible(true);
-    }
 }

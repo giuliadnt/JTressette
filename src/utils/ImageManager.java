@@ -21,6 +21,8 @@ import strategies.HumanStrategy;
 public class ImageManager {
 
     private static final Map<String, ImageIcon> cache = new HashMap<>();
+    private static final Map<String, ImageIcon> CACHE = new HashMap<>();
+
 	private static HashMap<Player, ImageIcon> playerMap;
 
 	/**
@@ -47,7 +49,6 @@ public class ImageManager {
         return cache.get(key);
     }
 
-    private static final Map<String, ImageIcon> CACHE = new HashMap<>();
 
     /**
      * Ritorna l'immagine del fronte della carta

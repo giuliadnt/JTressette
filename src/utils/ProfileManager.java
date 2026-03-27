@@ -55,7 +55,7 @@ public class ProfileManager {
             return;
         }
 
-        // Se il profilo eiste viene aggiornato
+        // Se il profilo esiste viene aggiornato
         try (DataInputStream profileIn = new DataInputStream(new FileInputStream(file))) {
             
             int wins = profileIn.readInt();

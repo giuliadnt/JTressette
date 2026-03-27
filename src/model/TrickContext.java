@@ -8,10 +8,10 @@ import java.util.List;
  * @version 1.0
 **/
 public class TrickContext {
-    public final Suit palo;
-    public final Card winningCard;
-    public final List<Card> table;
-    public final Player leadingPlayer;
+    private final Suit palo;
+    private final Card winningCard;
+    private final List<Card> table;
+    private final Player leadingPlayer;
 
     /**
      * Costruttore della classe

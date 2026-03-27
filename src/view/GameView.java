@@ -31,7 +31,7 @@ public class GameView extends JPanel implements Observer {
     private JPanel sideBar;
     private boolean showText = true;   
     private Timer blinkTimer;          
-    private Timer scoreboardTimer;
+    //private Timer scoreboardTimer;
 	private Runnable gameOverCallback;
 
 	/**
@@ -373,18 +373,7 @@ public class GameView extends JPanel implements Observer {
 
 	public JPanel getNorthPlayer() {return northPlayer;}
 	
-	public Timer getScoreboardTimer() {return scoreboardTimer;}
+	// public Timer getScoreboardTimer() {return scoreboardTimer;}
 	
-	// TEST
-	public static void main(String[] args) {
-	    JFrame frame = new JFrame("Tressette Test");
-	    frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-	    
-	    GameView view = new GameView();
-	    frame.add(view);
-	    frame.pack();
-	    frame.setVisible(true);
-	   
-	}
 		
 }

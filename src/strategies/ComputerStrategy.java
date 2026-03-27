@@ -27,7 +27,7 @@ public class ComputerStrategy implements PlayStrategy {
 	public List<Card> getCardsOfSuit(List<Card> playerCards, Suit suit) {
 		List<Card> sameSuitCards = new ArrayList<>();
 		for (Card c : playerCards) {
-			if (c.getSuit() == suit) {
+			if (c.getSuit().equals(suit)) {
 				sameSuitCards.add(c);
 			}
 		}
@@ -42,10 +42,21 @@ public class ComputerStrategy implements PlayStrategy {
 	 */
 	public Card getWinningCard(List<Card> playerCards, Card currentWinningCard) {
 		return playerCards.stream()
-				.filter(card -> card.getSuit() == currentWinningCard.getSuit())
+				.filter(card -> card.getSuit().equals(currentWinningCard.getSuit()))
 				.filter(card -> card.compareTo(currentWinningCard) > 0)
 	            .min(Card::compareTo) 
                 .orElse(null);
+	}
+	
+	/**
+	 * Identifica la carta più debole in una collezione di carte
+	 * @param cardCollection collezione di carte
+	 * @return carta più debole
+	 */
+	public Card getWeakestCard(List<Card> cardCollection) {
+	    return cardCollection.stream()
+	               .min(Card::compareTo)
+	               .orElse(null);
 	}
 	
 
@@ -65,9 +76,9 @@ public class ComputerStrategy implements PlayStrategy {
 			 int score = sameSuitCards.size();
 			 
 			 for (Card c : sameSuitCards) {
-		            if (c.getRank() == Rank.ASSO) {
+		            if (c.getRank().equals(Rank.ASSO)) {
 		                score += 2;
-		            } else if (c.getRank() == Rank.TRE) {
+		            } else if (c.getRank().equals(Rank.TRE)) {
 		                score += 2;
 		            }
 		        }
@@ -103,15 +114,11 @@ public class ComputerStrategy implements PlayStrategy {
 	    // Gioca la carta più bassa del seme più forte
 	    if (strongestSuit != null) {
 	        List<Card> sameSuitCards = getCardsOfSuit(playerCards, strongestSuit);
-	        return sameSuitCards.stream()
-	                .min(Card::compareTo)
-	                .orElse(null);
+	        return getWeakestCard(sameSuitCards);
 	    }
 
 	    // Se non ha semi forti: gioca la carta più bassa in mano
-	    return playerCards.stream()
-	            .min(Card::compareTo)
-	            .orElse(null);
+	    return getWeakestCard(playerCards);
 	}
 	
 	/**
@@ -132,15 +139,12 @@ public class ComputerStrategy implements PlayStrategy {
 	        }
 
 	        // Non ha carte più forti: gioca la carta più debole di quel seme
-	        return sameSuitCards.stream()
-	                .min(Card::compareTo)
-	                .orElse(null);
+	        return getWeakestCard(sameSuitCards);
 	    }
 
 	    // Non ha carte dello stesso seme: gioca carta più debole
-	    return playerCards.stream()
-	            .min(Card::compareTo)
-	            .orElse(null);
+	    return getWeakestCard(playerCards);
+	  
 	}
 
 

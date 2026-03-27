@@ -30,23 +30,6 @@ public class Card implements Comparable<Card> {
     public String getImageName() {
         return rank.getSymbol().toLowerCase() + "-di-" + suit.name().toLowerCase() + ".jpg";
     }
-    
-    @Override
-    public boolean equals(Object obj)
-    {
-       if (!(obj instanceof Card))
-          return false;
-       if (obj == this)
-          return true;
-
-       Card that = (Card)obj;
-       return that.getRank() == getRank() && that.getSuit() == getSuit();
-    }
-    
-    @Override
-    public int hashCode() {
-        return Objects.hash(getRank(), getSuit());
-    }
 
     /**
      * Compara due carte per stabilire il rango superiore
@@ -58,10 +41,6 @@ public class Card implements Comparable<Card> {
         return Integer.compare(this.rank.getRankValue(), other.rank.getRankValue());
     }
     
-    @Override
-    public String toString() {
-        return rank + " di " + suit;
-    }
     
     // GETTERS
     public Suit getSuit() {return suit;}

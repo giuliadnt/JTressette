@@ -136,21 +136,7 @@ public class ScoreBoardView extends JPanel {
         restart.addActionListener(al);
     }
 
-	
 	// GETTERS
 	public Image getScoresBackground() {return scoresBackground;}
-	
-	// TEST
-	public static void main(String[] args) {
-	    JFrame frame = new JFrame("Game Over Test");
-	    frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-	    frame.setSize(500, 700);
-	   
-	   
-	    ScoreBoardView view = new ScoreBoardView();
-	    frame.add(view);
-	    frame.setVisible(true);
-	}
-
 
 }

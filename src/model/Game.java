@@ -164,7 +164,7 @@ public class Game extends Observable{
 	            palo = playedCard.getSuit();
 	            winningCard = playedCard;
 	            trickWinner = p;
-	        } else if (playedCard.getSuit() == palo) {
+	        } else if (playedCard.getSuit().equals(palo)) {
 	        	if (playedCard.compareTo(winningCard) > 0) {
 	                winningCard = playedCard;
 	                trickWinner = p;

@@ -14,12 +14,12 @@ public class HumanStrategy implements PlayStrategy {
     private Card selectedCard;
     
     // Stato della carta usato in GameView per rimuoverla visivamente dalla mano del giocatore
-    private boolean cardConsumed = false;
+    //private boolean cardConsumed = false;
 
     @Override
     public synchronized Card playCard(Player player, TrickContext context) {
         selectedCard = null;
-        cardConsumed = false;
+        //cardConsumed = false;
 
         while (selectedCard == null) {
             try {
@@ -39,7 +39,7 @@ public class HumanStrategy implements PlayStrategy {
             } catch (InterruptedException ignored) {}
         }
 
-        cardConsumed = true;
+        //cardConsumed = true;
         return selectedCard; 
     }
 
@@ -54,11 +54,11 @@ public class HumanStrategy implements PlayStrategy {
         // Prima carta giocata, il seme scelto diventa palo
     	if (context.getPalo() == null) return true; 
     	// Il seme della carta giocata è lo stesso del palo
-        if (choice.getSuit() == context.getPalo()) return true; 
+        if (choice.getSuit().equals(context.getPalo())) return true; 
         
         // Controlla se la carta scelta è valida quando il seme scelto non combacia col palo
         boolean hasPalo = p.getPlayerCards().stream()
-                           .anyMatch(c -> c.getSuit() == context.getPalo());
+        				   .anyMatch(c -> c.getSuit().equals(context.getPalo()));
         
         // Il giocatore non ha carte dello stesso seme del palo, accetta seme diverso
         return !hasPalo; 
@@ -69,7 +69,7 @@ public class HumanStrategy implements PlayStrategy {
         this.notifyAll(); 
     }
 
-	public boolean isCardConsumed() {
-		return cardConsumed;
-	}
+	//public boolean isCardConsumed() {
+	//	return cardConsumed;
+	//}
 }
